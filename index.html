@@ -1,107 +1,11 @@
 <!doctype html>
-<html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f7fb">
-  <meta name="description" content="나만의 검색과 정보를 한곳에서 확인하는 개인 포털">
-  <title>naver — 나만의 포털</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-</head>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f6f7"><title>NAVER</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"></head>
 <body>
-  <header class="topbar">
-    <div class="top-left">
-      <button class="icon-button" id="menuButton" aria-label="메뉴 열기" title="메뉴">☰</button>
-      <button class="pay-button" type="button">Pay <span>↗</span></button>
-    </div>
-    <div class="top-right">
-      <button class="icon-button notification-button" id="notificationButton" aria-label="알림">♧<i></i></button>
-      <button class="account-button" id="accountButton" aria-label="계정">Y</button>
-    </div>
-  </header>
-
-  <main class="page-shell">
-    <section class="hero" aria-label="검색">
-      <div class="brand">naver<span>.</span></div>
-      <p class="tagline">필요한 모든 것을 한곳에서</p>
-      <form class="search-box" id="searchForm">
-        <span class="search-icon" aria-hidden="true">⌕</span>
-        <input id="searchInput" type="search" placeholder="무엇이 궁금하신가요?" autocomplete="off" aria-label="검색어">
-        <select id="engineSelect" aria-label="검색엔진">
-          <option value="google">Google</option>
-          <option value="naver">Naver</option>
-          <option value="bing">Bing</option>
-          <option value="duckduckgo">DuckDuckGo</option>
-          <option value="yahoo">Yahoo</option>
-        </select>
-        <button class="search-submit" type="submit" aria-label="검색">→</button>
-      </form>
-      <nav class="quick-links" aria-label="바로가기">
-        <a class="quick-link" href="https://mail.naver.com" target="_blank" rel="noopener"><span class="quick-icon mail">✉</span><span>메일</span></a>
-        <a class="quick-link" href="https://cafe.naver.com" target="_blank" rel="noopener"><span class="quick-icon cafe">☕</span><span>카페</span></a>
-        <a class="quick-link" href="https://shopping.naver.com" target="_blank" rel="noopener"><span class="quick-icon shopping">▣</span><span>쇼핑</span></a>
-        <a class="quick-link" href="https://news.naver.com" target="_blank" rel="noopener"><span class="quick-icon news">▤</span><span>뉴스</span></a>
-      </nav>
-    </section>
-
-    <section class="dashboard" aria-label="정보 위젯">
-      <article class="widget weather-widget">
-        <div class="widget-heading"><div><span class="eyebrow">WEATHER</span><h2>날씨</h2></div><button class="small-icon" data-open-settings aria-label="날씨 설정">⚙</button></div>
-        <div class="weather-content" aria-live="polite">
-          <div><p class="location" id="weatherCity">서울, 대한민국</p><p class="weather-description" id="weatherDescription">맑음</p></div>
-          <div class="weather-main"><span class="weather-symbol" id="weatherIcon">☀</span><strong id="weatherTemp">18°</strong></div>
-        </div>
-        <div class="widget-footer"><span id="weatherMeta">체감 17° · 강수확률 10%</span><span class="rotation"><b></b><b></b><b></b></span></div>
-        <p class="demo-note">화면 미리보기용 예시 데이터</p>
-      </article>
-
-      <article class="widget stock-widget">
-        <div class="widget-heading"><div><span class="eyebrow">MARKET WATCH</span><h2>주요 증시</h2></div><button class="small-icon" data-open-settings aria-label="주식 설정">⚙</button></div>
-        <div class="stock-content" aria-live="polite">
-          <div><p class="stock-name" id="stockName">S&amp;P 500</p><p class="stock-market" id="stockMarket">미국 · US</p></div>
-          <div class="stock-value"><strong id="stockValue">5,234.18</strong><span id="stockChange" class="positive">▲ 0.82%</span></div>
-        </div>
-        <div class="widget-footer"><span>세계 주요 지수</span><span class="rotation"><b></b><b></b><b></b></span></div>
-        <p class="demo-note">화면 미리보기용 예시 데이터 · 실시간 시세 아님</p>
-      </article>
-
-      <article class="widget news-widget">
-        <div class="widget-heading"><div><span class="eyebrow">LATEST STORIES</span><h2>오늘의 뉴스</h2></div><a class="more-link" href="https://news.naver.com" target="_blank" rel="noopener">뉴스 더보기 ↗</a></div>
-        <div class="news-list">
-          <a href="https://news.naver.com" target="_blank" rel="noopener"><span class="news-category">종합</span><span class="news-title">주요 언론사의 최신 뉴스를 이곳에서 확인할 수 있어요.</span><span class="news-arrow">↗</span></a>
-          <a href="https://news.naver.com" target="_blank" rel="noopener"><span class="news-category">경제</span><span class="news-title">뉴스 제공 언론사와 수집 방식은 추후 설정할 예정입니다.</span><span class="news-arrow">↗</span></a>
-          <a href="https://news.naver.com" target="_blank" rel="noopener"><span class="news-category">세계</span><span class="news-title">선정한 언론사의 최신 기사 제목이 여기에 표시됩니다.</span><span class="news-arrow">↗</span></a>
-        </div>
-        <p class="demo-note">현재는 뉴스 영역 디자인 시안입니다.</p>
-      </article>
-    </section>
-    <footer class="page-footer"><span id="clock"></span><span>naver personal portal</span></footer>
-  </main>
-
-  <div class="scrim" id="scrim"></div>
-  <aside class="side-panel" id="sidePanel" aria-label="메뉴">
-    <div class="panel-heading"><span class="panel-brand">naver<span>.</span></span><button class="icon-button" id="closeMenu" aria-label="메뉴 닫기">×</button></div>
-    <p class="panel-label">PERSONALIZE</p>
-    <button class="panel-item" data-open-settings>⚙ <span>환경 설정</span><span>›</span></button>
-    <button class="panel-item" data-open-settings>☀ <span>날씨 설정</span><span>›</span></button>
-    <button class="panel-item" data-open-settings>▥ <span>주식 설정</span><span>›</span></button>
-    <div class="panel-bottom">나만의 정보를 한곳에서 관리하세요.</div>
-  </aside>
-
-  <dialog id="settingsDialog" class="settings-dialog">
-    <form method="dialog" class="dialog-head"><div><span class="eyebrow">PREFERENCES</span><h2>위젯 설정</h2></div><button class="icon-button" aria-label="닫기">×</button></form>
-    <div class="setting-row"><div><strong>날씨 국가</strong><p>선택한 국가의 주요 도시를 순서대로 표시합니다.</p></div>
-      <select id="countrySelect"><option value="KR">대한민국</option><option value="ES">스페인</option><option value="US">미국</option><option value="JP">일본</option></select>
-    </div>
-    <div class="setting-row"><div><strong>위젯 자동 전환</strong><p>날씨 도시와 주식 지수를 2초마다 전환합니다.</p></div><span class="status-pill">2초</span></div>
-    <div class="setting-row"><div><strong>검색엔진</strong><p>검색창에서 기본 검색엔진을 선택할 수 있습니다.</p></div><span class="status-pill">사용 가능</span></div>
-    <form method="dialog" class="dialog-actions"><button class="primary-button">완료</button></form>
-  </dialog>
-
-  <div class="toast" id="toast" role="status"></div>
-  <script src="js/main.js"></script>
-</body>
-</html>
+<header class="topbar"><div class="top-left"><button class="icon-button" id="menuButton" aria-label="메뉴">☰</button><button class="pay-button">pay</button></div><a class="header-brand" href="./">NAVER</a><div class="top-right"><button class="icon-button notification-button" id="notificationButton" aria-label="알림">♧<i></i></button><button class="account-button" id="accountButton" aria-label="계정">Y</button></div></header>
+<main class="page-shell"><section class="hero"><form class="search-box" id="searchForm"><span class="search-mark">N</span><input id="searchInput" type="search" placeholder="검색어를 입력해주세요." autocomplete="off" aria-label="검색어"><select id="engineSelect" aria-label="검색엔진"><option value="google">Google</option><option value="naver">Naver</option><option value="bing">Bing</option><option value="duckduckgo">DuckDuckGo</option><option value="yahoo">Yahoo</option></select><button class="search-submit" type="submit" aria-label="검색">⌕</button></form>
+<nav class="quick-links" aria-label="바로가기"><a class="quick-link" href="https://mail.naver.com" target="_blank" rel="noopener"><span class="quick-icon">✉</span><span>메일</span></a><a class="quick-link" href="https://cafe.naver.com" target="_blank" rel="noopener"><span class="quick-icon">☕</span><span>카페</span></a><a class="quick-link" href="https://shopping.naver.com" target="_blank" rel="noopener"><span class="quick-icon">▣</span><span>쇼핑</span></a><a class="quick-link" href="https://news.naver.com" target="_blank" rel="noopener"><span class="quick-icon">▤</span><span>뉴스</span></a></nav></section>
+<section class="dashboard" aria-label="정보"><article class="info-box weather-widget"><div class="widget-heading"><h2>날씨</h2><button class="small-icon" data-open-settings aria-label="날씨 설정">⚙</button></div><div class="weather-content" aria-live="polite"><div><p class="location" id="weatherCity">서울, 대한민국</p><p class="weather-description" id="weatherDescription">맑음</p></div><div class="weather-main"><span class="weather-symbol" id="weatherIcon">☀</span><strong id="weatherTemp">18°</strong></div></div><div class="widget-footer"><span id="weatherMeta">체감 17° · 강수확률 10%</span><span class="rotation"><b></b><b></b><b></b></span></div><p class="demo-note">예시 데이터 · 실제 날씨 연동 예정</p></article>
+<article class="info-box stock-widget"><div class="widget-heading"><h2>주요 증시</h2><button class="small-icon" data-open-settings aria-label="주식 설정">⚙</button></div><div class="stock-content" aria-live="polite"><div><p class="stock-name" id="stockName">S&amp;P 500</p><p class="stock-market" id="stockMarket">미국 · US</p></div><div class="stock-value"><strong id="stockValue">5,234.18</strong><span id="stockChange" class="positive">▲ 0.82%</span></div></div><div class="widget-footer"><span>세계 주요 지수</span><span class="rotation"><b></b><b></b><b></b></span></div><p class="demo-note">예시 데이터 · 실시간 시세 아님</p></article>
+<article class="news-widget"><div class="news-heading"><h2>주요 뉴스</h2><a class="more-link" href="https://news.naver.com" target="_blank" rel="noopener">뉴스 더보기 ›</a></div><div class="news-list"><a href="https://news.naver.com" target="_blank" rel="noopener"><span class="news-category">종합</span><span class="news-title">주요 언론사의 최신 뉴스를 이곳에서 확인할 수 있어요.</span><span class="news-arrow">›</span></a><a href="https://news.naver.com" target="_blank" rel="noopener"><span class="news-category">경제</span><span class="news-title">뉴스 제공 언론사와 수집 방식은 추후 설정할 예정입니다.</span><span class="news-arrow">›</span></a><a href="https://news.naver.com" target="_blank" rel="noopener"><span class="news-category">세계</span><span class="news-title">선정한 언론사의 최신 기사 제목이 여기에 표시됩니다.</span><span class="news-arrow">›</span></a></div><p class="demo-note">뉴스 제공 언론사는 추후 선택합니다.</p></article></section><footer class="page-footer"><span id="clock"></span><span>NAVER personal portal</span></footer></main>
+<div class="scrim" id="scrim"></div><aside class="side-panel" id="sidePanel" aria-label="메뉴"><div class="panel-heading"><span class="panel-brand">NAVER</span><button class="icon-button" id="closeMenu" aria-label="닫기">×</button></div><p class="panel-label">MENU</p><button class="panel-item" data-open-settings>⚙ <span>환경 설정</span><span>›</span></button><button class="panel-item" data-open-settings>☀ <span>날씨 설정</span><span>›</span></button><button class="panel-item" data-open-settings>▥ <span>주식 설정</span><span>›</span></button><div class="panel-bottom">나만의 포털 NAVER</div></aside>
+<dialog id="settingsDialog" class="settings-dialog"><form method="dialog" class="dialog-head"><div><span class="eyebrow">SETTINGS</span><h2>위젯 설정</h2></div><button class="icon-button" aria-label="닫기">×</button></form><div class="setting-row"><div><strong>날씨 국가</strong><p>선택한 국가의 주요 도시를 순서대로 표시합니다.</p></div><select id="countrySelect"><option value="KR">대한민국</option><option value="ES">스페인</option><option value="US">미국</option><option value="JP">일본</option></select></div><div class="setting-row"><div><strong>위젯 자동 전환</strong><p>날씨 도시와 주식 지수를 2초마다 전환합니다.</p></div><span class="status-pill">2초</span></div><div class="setting-row"><div><strong>검색엔진</strong><p>검색창에서 검색엔진을 선택할 수 있습니다.</p></div><span class="status-pill">사용 가능</span></div><form method="dialog" class="dialog-actions"><button class="primary-button">완료</button></form></dialog><div class="toast" id="toast" role="status"></div><script src="js/main.js"></script></body></html>

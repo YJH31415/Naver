@@ -7,7 +7,7 @@ const markets=[{name:"S&P 500",market:"미국 · US",value:"5,234.18",change:"+0
 let marketIndex=0;
 function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2400)}
 function fmtTime(date,zone){return new Intl.DateTimeFormat("ko-KR",{timeZone:zone,hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(date)}
-function tickClock(){const now=new Date(),zone=locationData.timezone||"Asia/Seoul";$("clockTime").textContent=fmtTime(now,zone);$("clockDate").textContent=new Intl.DateTimeFormat("ko-KR",{timeZone:zone,year:"numeric",month:"long",day:"numeric",weekday:"long"}).format(now);$("clockZone").textContent=zone;$("locationLabel").textContent=locationData.name;$("heroLocation").textContent=locationData.name.toUpperCase()+" · YOUR PERSONAL PORTAL";$("timezoneLabel").textContent=zone}
+function tickClock(){const now=new Date(),zone=locationData.timezone||"Asia/Seoul";$("clockTime").textContent=fmtTime(now,zone);$("clockDate").textContent=new Intl.DateTimeFormat("ko-KR",{timeZone:zone,year:"numeric",month:"long",day:"numeric",weekday:"long"}).format(now);$("clockZone").textContent=zone;$("locationLabel").textContent=locationData.name;$("timezoneLabel").textContent=zone}
 function applySunlight(){
  const sun=window.NaverSolar.position(new Date(),locationData.lat,locationData.lon);
  const rendered=window.NaverGlass.update(sun);

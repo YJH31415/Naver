@@ -44,11 +44,11 @@
     hue=mix(hue,202,wet*.22);
     hue=mix(hue,196,snow*.32);
     hue=mix(hue,278,wx.storm*.16);
-    const saturation=clamp((28+42*direct+14*cloudInfluence)*(1-haze*.58)*(1-wet*.18),12,76);
-    const lightness=clamp(.43+.13*daylight+.09*diffuse-.07*wet-.035*wx.storm,.34,.72);
-    const alpha=clamp(.26+.36*direct+.27*diffuse,.22,.88);
+    const saturation=clamp((42+48*direct+22*cloudInfluence)*(1-haze*.42)*(1-wet*.12),24,92);
+    const lightness=clamp(.46+.12*daylight+.07*diffuse-.055*wet-.035*wx.storm,.38,.72);
+    const alpha=clamp(.42+.38*direct+.32*diffuse,.38,.96);
     const color=hsl(hue,saturation,lightness,alpha);
-    const diffuseColor=hsl(mix(218,196,cloudInfluence),clamp(20+25*cloudInfluence+12*haze,15,65),clamp(72-8*wet-5*snow,52,78),.48);
+    const diffuseColor=hsl(mix(218,194,cloudInfluence),clamp(34+38*cloudInfluence+16*haze,25,82),clamp(68-10*wet-7*snow,48,76),.72);
     const x=50+Math.sin(rad)*38,y=50-Math.cos(rad)*34;
     return {sun:{altitude:alt,azimuth:az},x,y,color,diffuseColor,opacity:alpha,direct,diffuse,angle:(az+180)%360,cloud:cloudInfluence,haze,wet,snow,daylight};
   }

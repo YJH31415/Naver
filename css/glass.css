@@ -22,8 +22,14 @@
   background-size:100% 100%,100% 100%,100% 100%,var(--highlight-width,38%) 220%;
   background-position:center,center,center,var(--reflection-x,50%) var(--reflection-y,20%);
   background-repeat:no-repeat;
-  opacity:clamp(.18,var(--reflection-opacity,.3),.88);
-  mix-blend-mode:screen;
+  opacity:clamp(.28,var(--reflection-opacity,.42),.94);
+  mix-blend-mode:normal;
 }
 .glass-card>*{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){.glass-card:after{transition:none}}
+
+/* Make location-specific solar/weather tint visibly legible on white pages. */
+.glass-card:after{
+  mix-blend-mode:normal!important;
+  opacity:clamp(.3,var(--reflection-opacity,.42),.94)!important;
+}

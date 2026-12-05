@@ -23,7 +23,7 @@
     const lightness=clamp(.48+.19*direct+.08*diffuse-.08*rain,.34,.78);
     const color=hsl(hue,saturation,lightness,.72);
     const x=50+Math.sin(rad)*38,y=50-Math.cos(rad)*34;
-    return {x,y,color,opacity:clamp(.08+.48*direct+.22*diffuse),direct,diffuse,angle:(az+180)%360,visibility,rain};
+    return {x,y,color,opacity:clamp(.20+.48*direct+.24*diffuse,.20,.85),direct,diffuse,angle:(az+180)%360,visibility,rain};
   }
   function paint(now){
     if(!latest)return;
@@ -42,7 +42,8 @@
       card.style.setProperty('--reflection-opacity',state.opacity.toFixed(3));
       card.style.setProperty('--highlight-angle',target.angle+'deg');
       card.style.setProperty('--highlight-width',(18+width*34)+'%');
-      card.style.setProperty('--diffuse-opacity',(target.diffuse*.22*strength).toFixed(3));
+      card.style.setProperty('--diffuse-opacity',(target.diffuse*.34*strength).toFixed(3));
+      card.style.setProperty('--direct-opacity',(target.direct*.42*strength).toFixed(3));
       if(idx<0)renderState.push(state);
     });
     raf=requestAnimationFrame(paint);

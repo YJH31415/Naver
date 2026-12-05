@@ -35,3 +35,21 @@
 .air-main strong{color:#263238}
 .news-category{color:#078b49}
 .page-footer{color:#89949d}
+
+
+/* Header and shortcut icon refinement */
+.topbar{height:68px;padding-left:max(20px,calc((100% - 1180px)/2));padding-right:max(20px,calc((100% - 1180px)/2));background:#fff;border-bottom:1px solid #e8ecef;backdrop-filter:none;-webkit-backdrop-filter:none}
+.top-left,.top-right{gap:14px}
+.icon-button{width:34px;height:34px;font-size:21px;color:#263238}
+.menu-button{font-size:24px}
+.pay-button{width:38px;height:38px;font-size:12px;border-color:#dce3e8;background:#fff;color:#263238;backdrop-filter:none}
+.header-brand{font-size:21px;color:#263238}
+.notification-button{font-size:0}
+.notification-button svg{width:23px;height:23px;fill:none;stroke:#263238;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.notification-button i{top:2px;right:2px}
+.account-button{width:34px;height:34px;font-size:14px}
+.hero-kicker{display:none}
+.hero-logo{color:#03c75a;text-shadow:none}
+.hero-logo span{display:none}
+.quick-icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:680px){.topbar{height:64px;padding:0 16px}.top-left,.top-right{gap:10px}.icon-button{width:32px;height:32px;font-size:20px}.menu-button{font-size:22px}.pay-button{width:36px;height:36px;font-size:11px}.header-brand{font-size:19px}.account-button{width:33px;height:33px}.notification-button svg{width:22px;height:22px}.hero-logo{margin-top:8px}}

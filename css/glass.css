@@ -1,69 +1,29 @@
-/* Bright five-layer glass surface for dashboard widgets only. */
+/* Five-layer widget glass with independently visible direct and diffuse weather reflections. */
 .glass-card{
-  isolation:isolate;
-  position:relative;
-  color:#263238;
-  background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(250,252,253,.76) 52%,rgba(244,249,251,.82));
-  border:1px solid rgba(255,255,255,.96);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(215,227,233,.45),0 10px 28px rgba(42,62,76,.07);
-  -webkit-backdrop-filter:blur(24px) saturate(145%);
-  backdrop-filter:blur(24px) saturate(145%);
+  isolation:isolate;position:relative;color:#263238;
+  background:linear-gradient(145deg,rgba(255,255,255,.91),rgba(249,252,254,.79) 52%,rgba(242,248,251,.86));
+  border:1px solid rgba(255,255,255,.98);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(210,225,233,.5),0 10px 28px rgba(42,62,76,.065);
+  -webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%);
 }
 .glass-card:before{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:0;
-  pointer-events:none;
-  border-radius:inherit;
-  background:
-    linear-gradient(var(--highlight-angle,135deg),rgba(255,255,255,.82),rgba(255,255,255,.12) 34%,transparent 62%,rgba(255,255,255,.28)),
-    radial-gradient(ellipse at 12% 0%,rgba(255,255,255,.58),transparent 58%);
-  opacity:.9;
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(var(--highlight-angle,135deg),rgba(255,255,255,.92),rgba(255,255,255,.2) 36%,transparent 66%,rgba(255,255,255,.3)),
+    radial-gradient(ellipse at 10% 0%,rgba(255,255,255,.72),transparent 62%);
+  opacity:.96;
 }
 .glass-card:after{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:0;
-  pointer-events:none;
-  border-radius:inherit;
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
   background:
-    radial-gradient(ellipse at var(--reflection-x,50%) var(--reflection-y,20%),var(--reflection-color,rgba(255,220,170,.3)) 0%,transparent 72%),
-    radial-gradient(ellipse at var(--reflection-x,50%) var(--reflection-y,20%),rgba(255,255,255,.55) 0%,transparent 48%),
-    linear-gradient(var(--highlight-angle,135deg),transparent 30%,rgba(255,255,255,.48) 47%,transparent 60%),
-    linear-gradient(115deg,rgba(195,220,235,var(--diffuse-opacity,.08)),transparent 72%);
-  background-size:100% 100%,100% 100%,var(--highlight-width,38%) 220%,100% 100%;
-  background-position:center,center,var(--reflection-x,50%) var(--reflection-y,20%),center;
+    radial-gradient(ellipse at var(--reflection-x,50%) var(--reflection-y,20%),var(--reflection-color,rgba(255,220,170,.3)) 0%,transparent 74%),
+    radial-gradient(ellipse at var(--reflection-x,50%) var(--reflection-y,20%),rgba(255,255,255,.44) 0%,transparent 45%),
+    radial-gradient(ellipse at 50% 100%,var(--diffuse-color,rgba(195,220,235,.2)) 0%,transparent 76%),
+    linear-gradient(var(--highlight-angle,135deg),transparent 29%,rgba(255,255,255,.5) 48%,transparent 62%);
+  background-size:100% 100%,100% 100%,100% 100%,var(--highlight-width,38%) 220%;
+  background-position:center,center,center,var(--reflection-x,50%) var(--reflection-y,20%);
   background-repeat:no-repeat;
-  opacity:clamp(.12,var(--reflection-opacity,.25),.78);
+  opacity:clamp(.18,var(--reflection-opacity,.3),.88);
   mix-blend-mode:screen;
 }
 .glass-card>*{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){.glass-card:after{transition:none}}
-
-/* Final cascade guard: preserve a luminous glass base regardless of legacy widget rules. */
-.glass-card{
-  background-color:rgba(255,255,255,.82)!important;
-  background-image:linear-gradient(145deg,rgba(255,255,255,.92),rgba(248,252,255,.78) 52%,rgba(240,248,252,.84))!important;
-  color:#263238!important;
-  border:1px solid rgba(255,255,255,.98)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(210,225,233,.55),0 10px 28px rgba(42,62,76,.065)!important;
-  -webkit-backdrop-filter:blur(24px) saturate(150%)!important;
-  backdrop-filter:blur(24px) saturate(150%)!important;
-}
-.glass-card:before{
-  background:
-    linear-gradient(135deg,rgba(255,255,255,.9),rgba(255,255,255,.18) 38%,transparent 68%),
-    radial-gradient(ellipse at 10% 0%,rgba(255,255,255,.7),transparent 62%)!important;
-  opacity:1!important;
-}
-.glass-card:after{
-  background:
-    radial-gradient(ellipse at var(--reflection-x,50%) var(--reflection-y,20%),var(--reflection-color,rgba(255,220,170,.3)) 0%,transparent 76%),
-    radial-gradient(ellipse at var(--reflection-x,50%) var(--reflection-y,20%),rgba(255,255,255,.52) 0%,transparent 52%),
-    linear-gradient(var(--highlight-angle,135deg),transparent 28%,rgba(255,255,255,.48) 48%,transparent 62%),
-    radial-gradient(ellipse at 50% 100%,rgba(185,215,232,var(--diffuse-opacity,.12)),transparent 78%)!important;
-  opacity:clamp(.2,var(--reflection-opacity,.3),.85)!important;
-  mix-blend-mode:screen;
-}

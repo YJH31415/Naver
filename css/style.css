@@ -53,3 +53,28 @@
 .hero-logo span{display:none}
 .quick-icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:680px){.topbar{height:64px;padding:0 16px}.top-left,.top-right{gap:10px}.icon-button{width:32px;height:32px;font-size:20px}.menu-button{font-size:22px}.pay-button{width:36px;height:36px;font-size:11px}.header-brand{font-size:19px}.account-button{width:33px;height:33px}.notification-button svg{width:22px;height:22px}.hero-logo{margin-top:8px}}
+
+/* Site background presets: independent from widget glass surfaces */
+body{background:var(--site-background,#fff)!important;background-attachment:fixed!important;transition:background .35s ease}
+body[data-site-background="white"]{--site-background:#fff}
+body[data-site-background="mist"]{--site-background:linear-gradient(135deg,#f8fafc 0%,#e8edf3 48%,#f4f6f9 100%)}
+body[data-site-background="sky"]{--site-background:linear-gradient(135deg,#e5f4ff 0%,#c8e4fb 48%,#f5faff 100%)}
+body[data-site-background="sunset"]{--site-background:linear-gradient(135deg,#fff0df 0%,#f8d5cf 48%,#e8dafa 100%)}
+body[data-site-background="ocean"]{--site-background:linear-gradient(135deg,#dff5f3 0%,#c7e5ee 50%,#e6efff 100%)}
+body[data-site-background="lavender"]{--site-background:linear-gradient(135deg,#f2eaff 0%,#dedafa 52%,#f7eafa 100%)}
+body[data-site-background="forest"]{--site-background:linear-gradient(135deg,#e4f1e8 0%,#c8dfd2 50%,#edf4e9 100%)}
+body[data-site-background="peach"]{--site-background:linear-gradient(135deg,#fff0e8 0%,#f9d9c9 52%,#fff5e9 100%)}
+.settings-button{font-size:20px!important;color:#263238}
+.settings-dialog{color:#263238}
+.settings-dialog .dialog-head p{max-width:420px}
+.background-picker h3{font-size:13px;margin:18px 0 12px;color:#263238}
+.background-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.background-option{display:flex;flex-direction:column;align-items:center;gap:7px;padding:7px 5px;border:1px solid #e0e6eb;border-radius:11px;background:#fff;color:#394650;font-size:11px}
+.background-option[aria-pressed="true"]{border:2px solid #03c75a;padding:6px 4px;box-shadow:0 0 0 2px rgba(3,199,90,.10)}
+.background-swatch{display:block;width:100%;height:48px;border-radius:7px;border:1px solid rgba(30,50,65,.08)}
+.swatch-white{background:#fff}.swatch-mist{background:linear-gradient(135deg,#f8fafc,#e8edf3,#f4f6f9)}
+.swatch-sky{background:linear-gradient(135deg,#e5f4ff,#c8e4fb,#f5faff)}.swatch-sunset{background:linear-gradient(135deg,#fff0df,#f8d5cf,#e8dafa)}
+.swatch-ocean{background:linear-gradient(135deg,#dff5f3,#c7e5ee,#e6efff)}.swatch-lavender{background:linear-gradient(135deg,#f2eaff,#dedafa,#f7eafa)}
+.swatch-forest{background:linear-gradient(135deg,#e4f1e8,#c8dfd2,#edf4e9)}.swatch-peach{background:linear-gradient(135deg,#fff0e8,#f9d9c9,#fff5e9)}
+.settings-note{font-size:10px;color:#7b8790;margin-top:15px}
+@media(max-width:480px){.background-options{grid-template-columns:repeat(2,minmax(0,1fr))}.background-swatch{height:42px}}

@@ -41,3 +41,29 @@
 }
 .glass-card>*{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){.glass-card:after{transition:none}}
+
+/* Final cascade guard: preserve a luminous glass base regardless of legacy widget rules. */
+.glass-card{
+  background-color:rgba(255,255,255,.82)!important;
+  background-image:linear-gradient(145deg,rgba(255,255,255,.92),rgba(248,252,255,.78) 52%,rgba(240,248,252,.84))!important;
+  color:#263238!important;
+  border:1px solid rgba(255,255,255,.98)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(210,225,233,.55),0 10px 28px rgba(42,62,76,.065)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(150%)!important;
+  backdrop-filter:blur(24px) saturate(150%)!important;
+}
+.glass-card:before{
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.9),rgba(255,255,255,.18) 38%,transparent 68%),
+    radial-gradient(ellipse at 10% 0%,rgba(255,255,255,.7),transparent 62%)!important;
+  opacity:1!important;
+}
+.glass-card:after{
+  background:
+    radial-gradient(ellipse at var(--reflection-x,50%) var(--reflection-y,20%),var(--reflection-color,rgba(255,220,170,.3)) 0%,transparent 76%),
+    radial-gradient(ellipse at var(--reflection-x,50%) var(--reflection-y,20%),rgba(255,255,255,.52) 0%,transparent 52%),
+    linear-gradient(var(--highlight-angle,135deg),transparent 28%,rgba(255,255,255,.48) 48%,transparent 62%),
+    radial-gradient(ellipse at 50% 100%,rgba(185,215,232,var(--diffuse-opacity,.12)),transparent 78%)!important;
+  opacity:clamp(.2,var(--reflection-opacity,.3),.85)!important;
+  mix-blend-mode:screen;
+}

@@ -1,16 +1,16 @@
 /* Saturated, visible five-layer glass reflection. Widget cards only. */
 .glass-card{
   isolation:isolate;position:relative;color:#263238;
-  background:linear-gradient(145deg,rgba(255,255,255,.38),rgba(249,252,254,.22) 52%,rgba(242,248,251,.28));
+  background:linear-gradient(145deg,rgba(255,255,255,.30),rgba(249,252,254,.12) 52%,rgba(242,248,251,.18));
   border:1px solid rgba(255,255,255,.98);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(210,225,233,.48),0 10px 28px rgba(42,62,76,.065);
   -webkit-backdrop-filter:blur(24px) saturate(155%);backdrop-filter:blur(24px) saturate(155%);
 }
 .glass-card:before{
   content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
-  background:linear-gradient(var(--highlight-angle,135deg),rgba(255,255,255,.82),rgba(255,255,255,.12) 36%,transparent 66%,rgba(255,255,255,.22)),
-    radial-gradient(ellipse at 10% 0%,rgba(255,255,255,.56),transparent 62%);
-  opacity:.88;
+  background:linear-gradient(var(--highlight-angle,135deg),rgba(255,255,255,.62),rgba(255,255,255,.10) 36%,transparent 66%,rgba(255,255,255,.18)),
+    radial-gradient(ellipse at 10% 0%,rgba(255,255,255,.38),transparent 62%);
+  opacity:.58;
 }
 .glass-card:after{
   content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
@@ -22,7 +22,7 @@
   background-size:100% 100%,100% 100%,100% 100%,var(--highlight-width,38%) 220%;
   background-position:center,center,center,var(--reflection-x,50%) var(--reflection-y,20%);
   background-repeat:no-repeat;
-  opacity:clamp(.42,var(--reflection-opacity,.58),.98);
+  opacity:clamp(.24,var(--reflection-opacity,.42),.82);
   mix-blend-mode:normal;
 }
 .glass-card>*{position:relative;z-index:1}
